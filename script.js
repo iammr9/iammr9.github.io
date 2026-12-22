@@ -1,5 +1,5 @@
 'use strict';
-/* ✦ Stellar bio. Settings live in config.js ✦ */
+/* ✦ Personal bio. Settings live in config.js ✦ */
 const B = window.BIO || {};
 const $ = (s) => document.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -798,7 +798,7 @@ const Hands = (() => {
 async function gate() {
   const g = $('#gate'), el = $('#gateType'), caret = g.querySelector('.caret');
   await sleep(350);
-  await type(el, 'STELLAR', 95, caret);
+  await type(el, B.name || 'iammr9', 95, caret);
   g.classList.add('ready');
   return new Promise((resolve) => {
     const go = () => { removeEventListener('keydown', key); g.removeEventListener('click', go); resolve(); };
@@ -835,8 +835,8 @@ async function enter() {
 
 /* ==================================== start ==================================== */
 (async function main() {
-  document.title = `${B.name || 'Stellar'} ✦ Stellar`;
-  $('#avatar').src = B.avatar || 'icon.png';
+  document.title = `${B.name || 'iammr9'} ✦ Links`;
+  $('#avatar').src = B.avatar || 'avatar.jpg';
   $('#avatar').alt = B.name || '';
   if (B.handle) $('#handle').textContent = B.handle; else $('#handle').remove();
   if (B.bio) $('#bio').textContent = B.bio; else $('#bio').remove();

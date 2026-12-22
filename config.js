@@ -5,7 +5,7 @@ window.BIO = {
   avatar: 'avatar.jpg',          // a file next to index.html or an https:// image link
 
   // the line under your name types itself, then rotates through these
-  roles: ['huss huss huss', 'building Stellar Launcher'],
+  roles: ['huss huss huss'],
   bio: '',                       // a sentence under that line (empty = hidden)
 
   // small icon tiles. type: discord, tiktok, youtube, instagram, facebook, x, roblox, github, twitch, spotify
@@ -20,10 +20,7 @@ window.BIO = {
   ],
 
   // big buttons under the icons
-  buttons: [
-    { label: 'Join Stellar', sub: 'Discord · keys, shop and support', url: 'https://discord.gg/nfPXqWgYW', icon: 'discord' },
-    { label: 'Download Stellar Launcher', sub: 'free · Windows 10/11', url: 'https://stellar-launcher.stellarstore.workers.dev/download', icon: 'star' },
-  ],
+  buttons: [],
 
   // null = a soft space ambience made live in the browser (no file, no copyright issues)
   // or put your own file next to index.html, e.g. 'music.mp3' (only use music you're allowed to)
