@@ -156,3 +156,7 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+#name, #gateType { overflow-wrap: anywhere; max-width: 100%; }
+.handle {color:var(--muted); padding:4px 8px;}
+.handle:hover, .handle:focus-visible {color:var(--text); text-decoration:underline;}

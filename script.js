@@ -795,10 +795,54 @@ const Hands = (() => {
 })();
 
 /* ==================================== intro ==================================== */
+const discordId = '561483901940531220';
+let profileName = B.name || 'iammr9';
+let username = 'iammr9';
+let nameReady = false, gateReady = false, fetching = false;
+let currentAvatar = '';
+
+async function syncDiscord() {
+  if (fetching || document.hidden) return;
+  fetching = true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6500);
+  try {
+    const response = await fetch('https://api.lanyard.rest/v1/users/' + discordId,
+      { cache: 'no-store', signal: controller.signal, referrerPolicy: 'no-referrer' });
+    if (!response.ok) return;
+    const user = (await response.json()).data?.discord_user;
+    if (user?.id !== discordId || !user.username) return;
+    username = user.username;
+    profileName = user.global_name || username;
+    document.title = profileName + ' ✦ Links';
+    if (gateReady) $('#gateType').textContent = profileName;
+    if (nameReady) $('#name').textContent = profileName;
+    $('#handle').textContent = '#' + username;
+    $('#avatar').alt = profileName;
+    const hash = user.avatar;
+    const url = hash
+      ? 'https://cdn.discordapp.com/avatars/' + discordId + '/' + hash + (hash.startsWith('a_') ? '.gif' : '.webp') + '?size=256'
+      : 'https://cdn.discordapp.com/embed/avatars/' + Number((BigInt(discordId) >> 22n) % 6n) + '.png';
+    if (url !== currentAvatar) {
+      currentAvatar = url;
+      const photo = new Image();
+      photo.onload = () => {
+        if (url !== currentAvatar) return;
+        $('#avatar').src = url;
+        document.querySelector('link[rel="icon"]').href = url;
+      };
+      photo.onerror = () => { if (currentAvatar === url) currentAvatar = ''; };
+      photo.src = url;
+    }
+  } catch { /* Keep the local profile or the last successful update. */ }
+  finally { clearTimeout(timer); fetching = false; }
+}
+
 async function gate() {
   const g = $('#gate'), el = $('#gateType'), caret = g.querySelector('.caret');
   await sleep(350);
-  await type(el, B.name || 'iammr9', 95, caret);
+  await type(el, profileName, 95, caret);
+  gateReady = true; el.textContent = profileName;
   g.classList.add('ready');
   return new Promise((resolve) => {
     const go = () => { removeEventListener('keydown', key); g.removeEventListener('click', go); resolve(); };
@@ -819,7 +863,8 @@ async function enter() {
     card.classList.add('in', 'live');
   }
   await sleep(150);
-  await type($('#name'), B.name || '', 80, $('#nameCaret'));
+  await type($('#name'), profileName, 80, $('#nameCaret'));
+  nameReady = true; $('#name').textContent = profileName;
   setTimeout(() => $('#nameCaret').remove(), 900);
   $('#handle')?.classList.add('show');
   await sleep(200);
@@ -838,7 +883,11 @@ async function enter() {
   document.title = `${B.name || 'iammr9'} ✦ Links`;
   $('#avatar').src = B.avatar || 'avatar.jpg';
   $('#avatar').alt = B.name || '';
-  if (B.handle) $('#handle').textContent = B.handle; else $('#handle').remove();
+  $('#handle').textContent = '#' + username;
+  $('#handle').addEventListener('click', () => copy(username, username));
+  syncDiscord();
+  setInterval(syncDiscord, 60000);
+  document.addEventListener('visibilitychange', syncDiscord);
   if (B.bio) $('#bio').textContent = B.bio; else $('#bio').remove();
   buildLinks();
   Sound.paint();
