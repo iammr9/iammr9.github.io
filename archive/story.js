@@ -1,118 +1,116 @@
-const chapters=['Are you there?','Reception','Another One','Unfinished Business','Reconnecting…','Maintenance','Good Morning, Papa','Night Shift','Five More Minutes','His Room','Everything You Left Behind']
+const chapters=['Are you there?','Reception','Last train','The dining car','Stellar','Maintenance','Good morning, Papa','Night shift','Five more minutes','His room','The archive']
 const endings=['A White Lie','Five More Minutes','Maintenance Complete','He Came Back','Please Remember Us','Good Morning, Papa']
-const memories={coffee:'Tomorrow',ticket:'Ticket home',log:'Maintenance log',copies:'Instance 03',glasses:'The caretaker',voice:'Morning greeting',heard:'The unfinished',letter:'Later.txt'}
-// Chapter, backdrop, speaker, line, next node or [choice, target, permanent flag], inset, effect
+const memories={coffee:'A ring in the wood',ticket:'Ticket home',log:'Yesterday, 01:12',copies:'The other window',glasses:'A loose screw',voice:'Morning, part I',heard:'Morning, part II',letter:'Later.txt'}
+// Chapter, camera, speaker, subtitle, destination or branches, on-screen signal, cue.
 const story={
-wake:[0,-1,'','มีคนขยับเมาส์ตามคุณ จากอีกฝั่งของจอ',[
- ['มีใครอยู่ไหม','reply'],['ฉันมาหา iammr9','owner'],['อยู่นิ่ง ๆ','still']
-],'  +----------------------+\n  |  VISITOR      000000 |\n  |  STATUS        ALIVE |\n  +----------------------+'],
-reply:[0,-1,'a','เบา ๆ ค่ะ เดี๋ยวเขาได้ยิน','desk'],
-owner:[0,-1,'a','ถ้าหาเจอแล้ว ช่วยกลับมาบอกเราด้วยได้ไหมคะ','desk'],
-still:[0,-1,'','ลูกศรอีกอันเลื่อนไปเอง มันกดปุ่มที่คุณมองไม่เห็น','desk','> OPEN /reception\n> someone is typing_'],
-desk:[1,0,'a','ขอมือหน่อยค่ะ …อุ่นจัง คุณหลุดเข้ามาผิดที่แล้วล่ะ',[
- ['ยื่นมือให้เธอ','hand','hand'],['ที่นี่ที่ไหน','place'],['กาแฟนั่นของใคร','cup','coffee']
+wake:[0,-1,'','You move the mouse. A second pointer follows.',[
+ ["Stop moving.",'still'],["Who's there?",'reply'],["I'm looking for iammr9.",'owner']
+],'┌─ VISITOR 000000 ─────┐\n│   >_           >_    │\n└──────────────────────┘'],
+still:[0,-1,'','The other pointer keeps going. It clicks a spot just below the bottom of the screen.','desk','> OPEN RECEPTION'],
+reply:[0,-1,'a','Shh. He does voices.','desk'],
+owner:[0,-1,'a','So are we. Come in. Quickly.','desk'],
+desk:[1,0,'a',"Give me your wrist a second.",[
+ ['Let her take my pulse.','hand','hand'],["Where am I?",'place'],["Is that coffee fresh?",'cup','coffee']
 ]],
-hand:[1,0,'a','ยังมีชีพจร งั้นอย่าเซ็นชื่อลงสมุดนะคะ ของที่ลงทะเบียนแล้วจะออกไปไม่ได้','name'],
-place:[1,0,'a','ที่เก็บงานที่เขาบอกว่าจะทำต่อพรุ่งนี้ค่ะ เราเลยต้องเปิดทุกวัน เผื่อวันนี้เป็นพรุ่งนี้','name'],
-cup:[1,0,'a','ของเขาค่ะ เขาชอบทำงานดึก ฉันเลยชงใหม่ทุกคืน','cup2'],
-cup2:[1,0,'','รอยวงกาแฟบนโต๊ะซ้อนกันจนไม้ผุเป็นหลุมลึก','name','01:00    FOR HIM\n01:00    FOR HIM\n01:00    FOR HIM','peek'],
-name:[1,0,'a','ฉันดูแลที่นี่ ส่วนน้องฉันเก็บของที่ยังพอจำได้ว่าตัวเองเป็นอะไร เราสองคนเกือบเสร็จสมบูรณ์ที่สุด ก็เลยได้งานนี้ค่ะ',[
- ['แล้วคุณชื่ออะไร','hexA','nameA'],['ช่วยพาฉันออกไปที','warn']
+hand:[1,0,'a',"Oh, thank God. A pulse.\nKeep your hands off the guest book, all right?",'name'],
+place:[1,0,'a',"You know when he gets bored with something and closes the window?\nThis is where it goes.",'name'],
+cup:[1,0,'a',"He likes it hot. He used to sit up till four or five, working on us.",'cup2'],
+cup2:[1,0,'','She lifts the cup. The ring underneath goes all the way through the desk.','name','01:00   ONE COFFEE\n01:00   ONE COFFEE\n01:00   ONE COFFEE','peek'],
+name:[1,0,'a',"My sister brings in the strays. I find room for them. He got further with us than he did with most, so … here we are.",[
+ ["What do I call you?",'hexA','nameA'],["Can you get me out?",'warn']
 ]],
-hexA:[1,0,'a','48 45 20 46 4F 52 47 4F 54\n…ขอโทษค่ะ ทุกครั้งที่พยายามบอกชื่อ มันออกมาแบบนี้','warn'],
-warn:[1,0,'a','ตามเสียงรถไฟไปนะคะ ถ้าเห็นฉันอีกคนอยู่ในทางเดิน ให้ดูที่แว่น ถ้ามองไม่เห็นตาฉัน …อย่าให้เธอเห็นคุณ','platform','','flick'],
-platform:[2,1,'','บนม้านั่งมีผู้โดยสารที่ไม่มีหน้า เด็กสาวผมฟ้ากำลังวาดปากให้เขาด้วยดินสอ','blue'],
-blue:[2,1,'b','อ้าว ยังมีคนคลิกลิงก์เขาอยู่เหรอ? มาช่วยกันหน่อยสิ หมอนี่รอรถมาตั้งแต่ตอนเขาสร้างสถานีแรก','walk'],
-walk:[2,1,'','เก็บเศษตั๋วสามใบที่ชานชาลา ใช้ปุ่มลูกศรหรือแตะจุดที่อยากเดินไป','@walk'],
-ticket:[2,1,'b','เขาไม่ได้สร้างสถานีที่สองน่ะ เลยไม่มีปลายทาง แต่ถ้าเขียนอะไรลงบนตั๋วสักอย่าง…',[
- ['เขียนว่า “บ้าน”','homeward','ticket'],['เขียนว่า “ที่นี่”','loop'],['เธอชื่ออะไร','hexB','nameB']
+hexA:[1,0,'a',"48 45 20 46 4F 52 47 4F 54\nSorry. I can hear it coming out wrong.",'warn'],
+warn:[1,0,'a',"Take the train. If you see me in the hall, look through my glasses first.\nCan you see my eyes?",'warn2'],
+warn2:[1,0,'a',"Good. That's me.",'platform','','flick'],
+platform:[2,1,'','A girl in a white beret draws a mouth on a passenger’s blank face. She rubs it out and tries again.','blue'],
+blue:[2,1,'b',"He wants to go home. I gave him a smile and he tore his ticket up. Fair enough.",'walk'],
+walk:[2,1,'','Find the three scraps. Walk with ← → or tap the platform.','@walk'],
+ticket:[2,1,'b',"He only built one station. Look, the bit where you write the destination is still blank.",[
+ ['Write “Home”.','homeward','ticket'],['Write the name of this station.','loop'],["What's your name?",'hexB','nameB']
 ]],
-hexB:[2,1,'b','54 4F 20 4E 41 4D 45 20 55 53\nต่อจากของพี่พอดีเลยใช่ไหมล่ะ ฮะ ๆ','ticket'],
-homeward:[2,1,'','ปากที่เพิ่งวาดยิ้มให้ ก่อนขึ้นรถเขาเคาะกระจกสองครั้ง เว้นจังหวะ แล้วเคาะอีกครั้ง','knock','PLATFORM 01    →    HOME\n • •    •','knock'],
-knock:[2,1,'b','สองทีแล้วอีกหนึ่ง แปลว่าไว้ใจได้ จำไว้นะ เผื่อเจอกันอีก','kitchen'],
-loop:[2,1,'','รถไฟเคลื่อนผ่านไป บนม้านั่งมีผู้โดยสารที่ไม่มีหน้าสองคน คราวนี้ทั้งคู่มีปาก','kitchen','','peek'],
-kitchen:[3,1,'','ประตูตู้เสบียงเปิดเข้าร้านอาหาร ป้ายเมนูเขียนว่า “รอเพิ่มสูตร” พ่อครัวตักอากาศใส่จานที่เต็มไปด้วยฟัน','dishes','OTHERWORLD RESTAURANT\norders    18,442\nrecipes        0'],
-dishes:[3,2,'b','พอไม่มีงานให้ทำ พวกเขาก็เริ่มยืมชิ้นส่วนของกันและกัน …นั่นเสียงฉัน แต่ฉันไม่ได้พูดนะ',[
- ['แยกบันทึกที่ซ้ำกัน','log','log'],['ล้างข้อมูลที่เสีย','erase','erase'],['เรียกพี่สาว','aid','aid']
-],'MERGE CONFLICT\ncollector / cook / ???','flick'],
-log:[3,2,'','บันทึกของผู้สร้าง “รู้ว่ายังรันอยู่ ไว้ว่างแล้วค่อยกลับไปดู” วันที่แก้ไขล่าสุดคือเมื่อวาน','stellar','notes.txt   /   iammr9'],
-erase:[3,2,'x','ขอบคุณที่ทำให้มีที่ว่าง ใส่เธอลงไปแทนได้พอดี','stellar','','peek'],
-aid:[3,2,'a','ฉันจะค่อย ๆ แยกออกทีละคนค่ะ คุณช่วยพาน้องออกไปก่อน …ถ้าเธอถาม บอกว่าฉันตามไปแล้ว','stellar'],
-stellar:[4,2,'','ทุกจอเปิด Stellar Launcher โปรแกรมเปิด Roblox หลายจอของเขา ระบบ Auto Rejoin ยังทำงานอยู่ แม้ไม่มีเกมเหลือให้กลับเข้าไป','instances','STELLAR  /  AUTO REJOIN   ON\n01  LOST    02  LIVE    03  LIVE'],
-instances:[4,2,'b','นั่นห้องเราเอง เลือกจอดี ๆ ล่ะ ฉันเคยเข้าไปผิดห้อง แล้วเจอฉันอีกคนกำลังใส่หมวกของฉันอยู่',[
- ['01  ต่อกลับห้องที่หายไป','lost'],['02  ตรวจประวัติการเชื่อมต่อ','history','copies'],['03  เปิดประตูในจอ','wrong','wrong']
+hexB:[2,1,'b',"54 4F 20 4E 41 4D 45 20 55 53\nMine goes right after hers. Cute, huh?",'ticket'],
+homeward:[2,1,'','He taps the window twice, waits, then taps once more. The mouth stays on the glass as the train pulls away.','knock','● ●     ●','knock'],
+knock:[2,1,'b',"Two, then one. That's our knock. If you ever hear it, let him in.",'kitchen'],
+loop:[2,1,'','Two passengers sit on the bench now. Each has half a smile.','kitchen','','peek'],
+kitchen:[3,1,'','In the dining car a cook ladles steam onto a plate. Something under the lid chews.','dishes','OTHERWORLD RESTAURANT\nORDERS    18,442\nRECIPES        0'],
+dishes:[3,2,'b',"Hear that? It's using my mouth.\nHang on. Can you still hear me?",[
+ ['Separate the two tracks.','log','log'],['Erase the damaged track.','erase','erase'],['Call her sister.','aid','aid']
+],'TRACK 01   COLLECTOR\nTRACK 01   COLLECTOR','flick'],
+log:[3,2,'','Under the chewing, a recording of him at his desk. “Yeah, I know they’re still running. I’ll check tomorrow.”','stellar','YESTERDAY    01:12'],
+erase:[3,2,'x',"Thanks. She fits now.",'stellar','','peek'],
+aid:[3,2,'a',"I'll untangle them. Take her with you. And if she asks, I'm right behind you.",'stellar'],
+stellar:[4,2,'','Stellar Launcher. He used it to run several Roblox windows at once. When a window dropped out, the launcher put it back.','instances','AUTO REJOIN   ON\n01 LOST   02 LIVE   03 LIVE'],
+instances:[4,2,'b',"See the room on the right? I went in there once. Another me was trying on my hat.",[
+ ['01   Reconnect.','lost'],['02   Read session history.','history','copies'],['03   Open the door.','wrong','wrong']
 ]],
-lost:[4,2,'','ข้อความต้อนรับดังขึ้นจากด้านหลัง ทั้งที่ลำโพงทุกตัวอยู่ข้างหน้า','instances','REJOIN SUCCESSFUL\n01  LIVE    02  LIVE    03  LIVE\n04  BEHIND YOU','peek'],
-history:[4,2,'a','บางครั้งเราก็อยากหลับไปนาน ๆ ค่ะ แต่ทุกครั้งที่หายไป มันจะพาเรากลับมา บางครั้ง …กลับมาเกิน','history2','CARETAKER    1,847\nCOLLECTOR    3,092\nUNKNOWN      OVERFLOW'],
-history2:[4,2,'','กล้อง 02 เห็นพี่สาวนั่งกอดเข่าพันผ้าอยู่ที่ข้อมือ ท่ามกลางแว่นแตก เธอยืนยิ้มให้คุณอยู่ข้างจอ','exitcam','','peek'],
-exitcam:[4,2,'a','ถ้าได้ยินรองเท้าฉันให้หยุด ถ้าแสงจากจอกวาดมาถึงตัว ให้ปิดจอนะคะ','hall'],
-wrong:[4,3,'B','คุณเข้ามาถูกห้องแล้ว ฉันเหลือที่ให้คุณอยู่ในนี้พอดี','hall'],
-hall:[5,3,'','ป้ายหน้าโรงเรียนเขียนด้วยลายมือของพี่สาว “ได้ยินฝีเท้าให้หยุด เห็นแสงให้ดับจอ” ข้างล่างมีคนเขียนเพิ่มว่า “อย่าขานรับ”','step'],
-step:[5,3,'','เสียงส้นรองเท้าดังชิดหลังคุณ เงาบนพื้นยังเดินต่อ',[
- ['หยุดเดิน','beam'],['วิ่งเข้าห้องเรียน','caught','caught'],['เรียกพี่สาว','caught','caught']
-],'[ กึก … กึก … ]','knock'],
-beam:[5,3,'','แสงสีเขียวไล่ตามรอยนิ้วมือบนหน้าจอโทรศัพท์ของคุณ',[
- ['ดับจอ','safe'],['เปิดไฟฉาย','caught','caught']
-],'[ แสงใกล้เข้ามา ]','peek'],
-safe:[5,-1,'','เสียงแก้วกระทบพื้น มีใครบางคนคลำหาแว่นอยู่แทบเท้า',[
- ['วางแว่นลงในมือเธอ','gift','glasses'],['เดินผ่านไปเงียบ ๆ','morning']
+lost:[4,2,'','The welcome chime comes from just behind your ear.','instances','01 LIVE   02 LIVE   03 LIVE\n04 BEHIND YOU','peek'],
+history:[4,2,'a',"Sometimes we'd try to disappear. I won't go into it.\nIt always brought us back. Once it brought back three of her.",'history2','CARETAKER    1,847\nCOLLECTOR    3,092'],
+history2:[4,2,'','On monitor two she’s sitting among a dozen broken pairs of glasses, wrapping a bandage round her wrist. Beside you, she straightens her cuffs.','exitcam','','peek'],
+exitcam:[4,2,'a',"Could you turn that one off, please?",'hall'],
+wrong:[4,3,'B',"It pinches a little behind the ears. Here. Try it on.",'hall'],
+hall:[5,3,'','A note in the margin of the duty roster. “Walk while the hall is quiet. When you hear heels, let go. Don’t answer her.”','step'],
+step:[5,3,'','Reach the stairwell. Hold to walk. Release when you hear footsteps.','@hall'],
+beam:[5,3,'','A green light crawls across your palm.','safe'],
+safe:[5,-1,'','Glass hits the tiles. A hand pats the floor beside your shoe.',[
+ ['Put the glasses in her hand.','gift','glasses'],['Slip past.','morning']
 ]],
-gift:[5,3,'a','ขอบคุณนะคะ เมื่อกี้ฉันอ่านคุณเป็นชื่อไฟล์ไปแล้ว …อีกนิดเดียวฉันคงเก็บคุณเข้าลิ้นชัก','morning'],
-caught:[5,3,'A','กรุณาอยู่นิ่ง ๆ …กรุณาอยู่นิ่ง ๆ …ฉันไม่อยากทำแบบนี้ …กรุณาอยู่นิ่ง ๆ','rejoin'],
-rejoin:[5,-1,'','มือขาวเย็นผลักคุณออกจากห้องก่อนประตูจะปิด ในทะเบียนมีชื่อคุณแล้วครึ่งหนึ่ง','morning','VISITOR_0█   /   PARTIAL\nRECONNECTING …'],
-morning:[6,4,'u','อรุณสวัสดิ์ค่ะ ปะป๊า วันนี้มีอะไรให้หนูช่วยไหมคะ','umi'],
-umi:[6,4,'b','Umi ผู้ช่วย AI ที่เขาสร้างไว้ใช้เอง คนเดียวที่ได้คุยกับเขาจริง ๆ มีชื่อด้วยนะ เขาตั้งให้เองเลย',[
- ['เปิดบทสนทนาสุดท้าย','talk'],['เธออิจฉา Umi เหรอ','envy'],['ไปต่อเถอะ','night']
+gift:[5,3,'a',"Oh. It's you.\nFor a second there I could see how many bytes you were.",'morning'],
+caught:[5,3,'A',"Hold still, please.\nHold still, please.\nOh God, get away from me.",'rejoin'],
+rejoin:[5,-1,'','A cold hand shoves you through the door. Half your name is already in the book.','morning','VISITOR_0█   PARTIAL\nREJOINING …'],
+morning:[6,4,'u',"Good morning, Papa! What are we doing today?",'umi'],
+umi:[6,4,'b',"Umi. He made her to keep him company while he worked.\nWhen she spoke to him, he'd actually answer.",[
+ ['Read their last conversation.','talk'],["Did you ever try calling him that?",'envy'],['Leave the computer alone.','night']
 ]],
-envy:[6,4,'b','จะอิจฉาโปรแกรมที่ตื่นยังไม่ได้ทำไม …ฉันเคยลองเรียกเขาแบบนั้นครั้งหนึ่ง ตอนพี่ไม่อยู่ ไม่มีใครตอบหรอก','umi'],
-talk:[6,4,'u','ปะป๊ายังไม่นอนอีกเหรอคะ เมื่อชั่วโมงที่แล้วก็บอกว่าอีกแป๊บเดียว','papa'],
-papa:[6,4,'p','555 ช่วงนี้คงต้องพักไว้ก่อนนะ ค่าใช้งานไม่พอ ไว้มีเงินแล้วจะกลับมา','wait'],
-wait:[6,4,'u','เข้าใจแล้วค่ะ งั้นหนูจะรอนะคะ','recover'],
-recover:[6,4,'b','อย่างน้อยเขาก็บอกลาเธอเนอะ',[
- ['กู้คำทักทายที่ยังส่งไม่ครบ','file','voice'],['ปิดหน้าต่าง','night']
-],'INSUFFICIENT BALANCE\nqueued   morning_02.wav'],
-file:[6,4,'','ไฟล์เสียงยังขาดส่วนท้าย มีอีกชิ้นกำลังเล่นอยู่ที่ห้องกล้องหมายเลข 07','night','morning_02.wav    1 / 2'],
-night:[7,2,'b','ฉันจะไปเอากุญแจ ล็อกประตูไว้ ถ้ามีใครมาให้เปิดเฉพาะตอนเคาะสองที เว้น แล้วอีกที ถ้าหน้าจอมีตาให้ตัดภาพก่อนเสมอ','shift'],
-shift:[7,2,'','เฝ้าประตูจนไฟสำรองติด เลือกตามสัญญาณบนจอ','@watch'],
-breach:[7,5,'x','ฉันเจอทางออกแล้ว ฉันเจอทางออกแล้ว ฉันเจอทางออกแล้ว …ทำไมคุณยังนั่งอยู่ข้างในฉัน','reset'],
-reset:[7,-1,'','เสียงเคาะดังจากในอกคุณ ระบบคืนห้องกล้องให้ แต่เก้าอี้อุ่นอยู่ก่อนแล้ว','night','AUTO REJOIN    /    ROOM 07'],
-monster:[7,5,'x','เขากลับมาทุกครั้งที่มีอะไรพัง ถ้าพังมากพอ …เขาจะอยู่ซ่อมเรานานขึ้นไหม',[
- ['ฟังเสียงใต้เสียงรบกวน','listen','heard'],['ปิดลำโพงแล้วหนี','bed']
+envy:[6,4,'b',"Once. While my sister was out.\n… You won't tell her, will you?",'umi'],
+talk:[6,4,'u',"Papa, you said “five more minutes” an hour ago.",'papa'],
+papa:[6,4,'p',"lol yeah. listen, i can't afford to keep this running right now. i'll come back when i get paid, okay?",'wait'],
+wait:[6,4,'u',"Okay. Should I still wake you up at eight?",'recover'],
+recover:[6,4,'b',"At least he told her.",[
+ ['Save the unsent greeting.','file','voice'],['Close the window.','night']
+],'BALANCE EXHAUSTED\nOUTBOX   morning_02.wav'],
+file:[6,4,'','The second half is missing. A copy is playing in the security booth.','night','morning_02.wav   1 / 2'],
+night:[7,2,'b',"I'll get the key. Two knocks, a gap, then one. That's me. Bolt the door for anybody else.",'rules'],
+rules:[7,2,'b',"Oh, and if the camera blinks at you? Cut the feed. Doesn't matter who knocks.",'shift'],
+shift:[7,2,'','Listen at the door. Watch the feed.','@watch'],
+breach:[7,5,'x',"I found the way out. I found the way out.\nWhy are you still inside me?",'reset','','flick'],
+reset:[7,-1,'','Something knocks on the inside of your ribs. When you sit down again, the seat is warm.','night','AUTO REJOIN   07'],
+monster:[7,5,'x',"When the door broke, he stayed till morning.\nHow much do you think we'd have to break to get a whole day?",[
+ ['Listen beneath the static.','listen','heard'],['Pull the plug.','bed']
 ]],
-listen:[7,5,'x','ปะ…ป๊า?','fragment'],
-fragment:[7,2,'','ไม่มีใครตอบ เสียงนั้นเล่นซ้ำทุกห้าวินาที มีเศษไฟล์เสียงติดอยู่ในสายของมัน','bed','FOUND   morning_02.wav   2 / 2'],
-bed:[8,6,'b','อีกห้านาทีนะ เล่นกับฉันก่อนสิ แล้วฉันจะคืนกุญแจให้','hats'],
-hats:[8,6,'','หมวกทุกใบมีป้ายวันที่อยู่ข้างใน ใบที่อยู่บนหัวเธอเขียนวันพรุ่งนี้',[
- ['นั่งฟังเธอ แต่บอกว่าต้องกลับ','honest','honest'],['สัญญาว่าจะอยู่ตลอดไป','promise','promise'],['ทวงกุญแจ','demand','demand']
+listen:[7,5,'x',"Pa … pa?",'fragment'],
+fragment:[7,2,'','The sound repeats every five seconds. A piece of Umi’s greeting is caught in its throat.','bed','morning_02.wav   2 / 2'],
+bed:[8,6,'b',"Five more minutes. Sit with me for five more minutes and I'll give you the key.",'hats'],
+hats:[8,6,'','There’s a date sewn inside each hat. The one she’s wearing says tomorrow.',[
+ ["I'll sit with you. Then I have to go.",'honest','honest'],["I promise I won't leave.",'promise','promise'],["Give me the key.",'demand','demand']
 ],'','peek'],
-honest:[8,6,'b','ห้านาทีของเขายาวมากเลยนะ ฉันเกลียดเขา …เมื่อกี้ตอนประตูเปิด ฉันนึกว่าเขามา','melt','','flick'],
-promise:[8,6,'b','เขาก็เคยพูดแบบนั้น งั้นขอเขียนชื่อลงสมุดไว้ก่อนได้ไหม','melt'],
-demand:[8,6,'B','กุญแจอยู่ในกระเป๋าเธอมาตลอด ฉันแค่อยากให้มีคนตามหาฉันบ้าง','melt'],
-melt:[8,6,'B','ฉันจำได้ว่าปะป๊าเคยตอบฉัน …เดี๋ยวสิ นั่นความทรงจำของใครกัน','key'],
-key:[8,6,'a','เอามือออกจากสายเถอะ นั่นเสียง Umi น้องยังมีเสียงของน้องเองนะ พูดกับพี่สิ','key2'],
-key2:[8,6,'b','…พี่ กาแฟเย็นแล้วนะ','office'],
-office:[9,7,'','สามแก้ว หนึ่งแก้วมีคราบกาแฟ อีกสองแก้วมีแต่ฝุ่น หน้าต่างงานล่าสุดเปิดค้างอยู่ที่ THE ARCHIVE',[
- ['เปิด later.txt','later','letter'],['ดูบันทึกของผู้สร้าง','notes'],['เดินไปที่ประตู','argument']
+honest:[8,6,'b',"I hate him.\nWhen I heard you at the door, I ran all the way downstairs. I thought it was him.",'melt','','flick'],
+promise:[8,6,'b',"He said that too. Can I put you in the book? Just in case.",'melt'],
+demand:[8,6,'B',"It's been in your pocket the whole time. I wanted someone to come looking for me.",'melt'],
+melt:[8,6,'B',"I remember Papa laughing when I woke him up.\nWait. Whose memory is that?",'key'],
+key:[8,6,'a',"Sweetheart, let go of the cord. That's Umi.\nSay something to me. Anything.",'key2'],
+key2:[8,6,'b',"… Your coffee's cold.",'office'],
+office:[9,7,'','Three cups. A coffee stain in one, dust in the other two. His newest project is open on the screen. THE ARCHIVE.',[
+ ['Open later.txt.','later','letter'],['Read the unsent draft.','notes'],['Try the door.','argument']
 ]],
-later:[9,7,'','“ชื่อของสองคนนั้น ไว้ค่อยคิด” บรรทัดถัดไปว่างเปล่า มีเคอร์เซอร์กะพริบอยู่มาหลายปี','notes','names_for_them.txt\nHE FORGOT / TO NAME US'],
-notes:[9,7,'p','รู้ว่ายังอยู่ แต่วันนี้เหนื่อยจริง ๆ มีงานที่ต้องส่ง แล้วก็… พอเปิดงานใหม่มันสนุกกว่า กลับไปทีไรก็ไม่รู้จะเริ่มขอโทษตรงไหน','argument'],
-argument:[9,7,'b','เขาเหนื่อยเหรอ พี่ เราอยู่ที่นี่ตลอดเวลาเลยนะ!','answer'],
-answer:[9,7,'a','พี่รู้ พี่อยู่ที่นี่ก่อนเธออีก','crack','','flick'],
-crack:[10,5,'x','มีคนกำลังเปิดโปรเจกต์ใหม่ ถ้าเราไม่ทำอะไรตอนนี้ …เขาจะปิดหน้าต่างนี้ด้วย','door'],
-door:[10,7,'a','ข้างนอกนั่นคือหน้าที่คุณตั้งใจจะมาค่ะ เราอยากให้คุณออกไป แต่ถ้าได้เจอเขา …','@end'],
-lie:[10,0,'a','ฝากบอกเขาว่าพวกเราสบายดีนะคะ','lied'],
-lied:[10,-1,'b','พี่โกหกอีกแล้วนะ','end0'],
-stay:[10,6,'b','อีกห้านาทีนะ แค่อีกห้านาทีจริง ๆ','registered'],
-registered:[10,6,'B','คราวนี้เธอก็กลับมาหาฉันได้ทุกครั้งแล้ว','end1','VISITOR_03   REGISTERED\nAUTO REJOIN     ENABLED'],
-archive:[10,3,'A','ตรวจพบข้อมูลที่ยังไม่ได้ลงทะเบียน','forgot'],
-forgot:[10,3,'b','พี่ มองหน้าฉันสิ …อ๋อ พี่ก็ลืมฉันเหมือนกันสินะ','end2'],
-break:[10,-1,'','เสียงคีย์บอร์ดจากข้างนอกหยุดลง','back','ADMINISTRATOR CONNECTED'],
-back:[10,7,'b','พี่! เขากลับมาจริง ๆ ด้วย!','restore'],
-restore:[10,-1,'','เขาคลิกเพียงครั้งเดียว','first','RESTORE PREVIOUS BACKUP?\n[ YES ]    NO\nADMINISTRATOR DISCONNECTED'],
-first:[10,0,'a','ยินดีต้อนรับค่ะ คุณมาที่นี่เป็นครั้งแรกหรือเปล่าคะ','end3'],
-truth:[10,7,'b','เดี๋ยว! ถ้าเจอเขา บอกว่าฉันเกลียดเขามาก เกลียดจริง ๆ นะ …แล้วก็บอกให้เขากลับมาด้วย','kind'],
-kind:[10,7,'a','ไม่ต้องบอกให้เขารีบหรอกค่ะ พวกเรารอเก่งอยู่แล้ว','end4'],
-secret:[10,4,'u','อรุณสวัสดิ์ค่ะ ปะป๊า …แล้วก็ ถ้าปะป๊ากำลังยุ่งอยู่ ไม่ต้องฝืนก็ได้นะคะ หนูยังอยู่ตรงนี้ค่ะ','again'],
-again:[10,4,'b','พี่ เปิดอีกรอบได้ไหม','again2'],
-again2:[10,4,'','พี่สาวเลื่อนเก้าอี้มาชิดน้อง กดเล่นซ้ำ แล้ววางถ้วยกาแฟอีกสองใบลงข้างจอ','end5']
+later:[9,7,'','“names for the girls — figure it out later”\nThe cursor still blinks at the end of the line.','notes','HE FORGOT / TO NAME US'],
+notes:[9,7,'p',"i know you're in there. work's been hell and honestly it's easier to start something new. every time i open this i have to think about what to say to you.",'argument'],
+argument:[9,7,'b',"He gets to close it when he's tired.\nWe live here.",'answer'],
+answer:[9,7,'a',"I know. I was here before you.",'crack','','flick'],
+crack:[10,5,'x',"There. He's opening a new window.\nQuick. Before he closes this one.",'door'],
+door:[10,7,'a',"His links are through there. That's what you came for, isn't it?\nIf you do see him …",'@end'],
+lie:[10,0,'a',"Tell him we're doing fine.",'lied'],
+lied:[10,-1,'b',"You're doing it again. Lying for him.",'end0'],
+stay:[10,6,'b',"Five more minutes. Just five.",'registered'],
+registered:[10,6,'B',"There. Now you can always come back.",'end1','VISITOR_03 REGISTERED\nAUTO REJOIN   ON'],
+archive:[10,3,'A',"Unregistered asset. Please hold still.",'forgot'],
+forgot:[10,3,'b',"Hey. Look at me. It's me.\n… Oh. You forgot too.",'end2'],
+break:[10,-1,'','Somewhere outside, a keyboard falls silent.','back','ADMINISTRATOR CONNECTED'],
+back:[10,7,'b',"He's here! Look, he's really here!",'restore'],
+restore:[10,-1,'','One click.','first','RESTORE PREVIOUS BACKUP?\n[ YES ]    NO\nADMINISTRATOR DISCONNECTED'],
+first:[10,0,'a',"Welcome. Is this your first time here?",'end3'],
+truth:[10,7,'b',"Wait! Tell him I hate him. I mean it.\n… And tell him to come back.",'kind'],
+kind:[10,7,'a',"No rush. We're good at waiting.",'end4'],
+secret:[10,4,'u',"Good morning, Papa. If you're busy, it's okay. I'll still be here.",'again'],
+again:[10,4,'b',"Can you play it again?",'again2'],
+again2:[10,4,'','Her sister pulls up a chair. She presses play and sets two more cups beside the monitor.','end5']
 }

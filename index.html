@@ -1,30 +1,33 @@
 <!doctype html>
-<html lang="th"><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Archive · iammr9</title>
-<meta name="theme-color" content="#080706">
-<meta name="description" content="Everything you left behind. เรื่องสั้นสยองขวัญก่อนถึงหน้า Bio ของ iammr9">
+<title>The Archive — iammr9</title>
+<meta name="theme-color" content="#070908">
+<meta name="description" content="A visitor, two sisters, and a room that won't stay empty. A short horror story by iammr9.">
 <link rel="icon" href="avatar.jpg">
 <link rel="stylesheet" href="archive/game.css">
+</head>
 <body>
-<div id="view" aria-hidden="true"><div id="room"></div><div id="watch"></div></div>
-<canvas id="dust" aria-hidden="true"></canvas>
-<header><span id="chapter">◈ &nbsp; IAMMR9 / 000</span><button id="audio"></button><button id="motion"></button><a href="bio.html">BIO ↗</a></header>
+<canvas id="feed" aria-hidden="true"></canvas>
+<header><span id="chapter">CAM 03 &nbsp; / &nbsp; EAST HALL</span>
+<button id="audio"></button><button id="motion"></button><button id="menu" hidden>Pause</button><a href="bio.html">Bio ↗</a></header>
 <main id="home">
-<div class="eyebrow">◈ &nbsp; A STORY BY IAMMR9</div>
-<h1><small>THE</small>Archive</h1>
-<p>Everything you left behind.</p>
-<nav><button id="resume" hidden>เล่นต่อ</button><button id="new">เริ่มเรื่อง</button><button id="logs">บันทึก</button></nav>
-<div class="warn">มีภาพสยอง ภาพแทรกสั้น ๆ และเนื้อหาเกี่ยวกับการทำร้ายตัวเอง</div>
+<div class="meta">PRIVATE COLLECTION &nbsp; / &nbsp; IAMMR9</div>
+<h1>THE<br>ARCHIVE</h1>
+<nav><button id="resume" hidden></button><button id="new">New game</button><button id="logs">Recordings</button></nav>
+<div class="warn">Psychological horror · Glitch effects · References to self-harm</div>
 </main>
-<div id="black"><button>ขยับเมาส์หรือแตะหน้าจอ</button></div>
 <section id="scene" hidden>
-<div id="rail" hidden><canvas id="walker" width="24" height="36"></canvas></div>
-<div id="portrait" aria-hidden="true"></div>
 <pre id="terminal"></pre>
+<div id="field" hidden></div>
 <div id="panel"><div id="who"></div><div id="line" aria-live="polite"></div><div id="options"></div></div>
 </section>
-<dialog id="journal"><button id="close">ปิด ×</button><h2>Record of arrivals</h2><div id="entries"></div></dialog>
+<div id="black"><button>Move or tap to wake the monitor</button></div>
+<dialog id="journal"><button id="close">Close ×</button><h2>Recordings</h2><div id="entries"></div>
+<button id="exit">Save &amp; return to title</button></dialog>
 <script src="archive/story.js"></script>
+<script src="archive/feed.js"></script>
 <script src="archive/game.js"></script>
 </body></html>
