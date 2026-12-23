@@ -1,78 +1,30 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>iammr9 ✦ Links</title>
-<meta name="description" content="iammr9 · huss huss huss">
-<meta name="theme-color" content="#050507">
-<meta property="og:title" content="iammr9 ✦ Links">
-<meta property="og:description" content="huss huss huss · Discord, TikTok, YouTube, Instagram, Roblox and GitHub">
-<meta property="og:image" content="https://iammr9.github.io/avatar.jpg">
-<meta property="og:url" content="https://iammr9.github.io/">
-<meta name="twitter:card" content="summary">
+<html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Archive · iammr9</title>
+<meta name="theme-color" content="#080706">
+<meta name="description" content="Everything you left behind. เรื่องสั้นสยองขวัญก่อนถึงหน้า Bio ของ iammr9">
 <link rel="icon" href="avatar.jpg">
-<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=dc-20261222b">
-</head>
+<link rel="stylesheet" href="archive/game.css">
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="star4" viewBox="0 0 24 24"><path d="M12 1.2 C12.6 7.6 16.4 11.4 22.8 12 C16.4 12.6 12.6 16.4 12 22.8 C11.4 16.4 7.6 12.6 1.2 12 C7.6 11.4 11.4 7.6 12 1.2 Z"/></symbol>
-</svg>
-
-<!-- the sky: an ASCII universe drawn on one canvas -->
-<canvas id="space" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-<canvas id="hands" aria-hidden="true"></canvas>
-
-<!-- first visit: click to enter (browsers only allow sound after a click) -->
-<button class="gate" id="gate" type="button" aria-label="Enter">
-  <span class="gate-line"><span id="gateType"></span><i class="caret"></i></span>
-  <span class="gate-hint">click anywhere to enter</span>
-</button>
-
-<main class="stage" id="stage" aria-live="polite">
-  <article class="card" id="card">
-    <div class="glare" aria-hidden="true"></div>
-    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
-    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-
-    <header class="bar">
-      <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star4"/></svg>LINKS</span>
-      <button class="sound" id="sound" type="button" aria-label="Turn music off" aria-pressed="true">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="sound-label" id="soundLabel">sound on</span>
-      </button>
-    </header>
-
-    <section class="who">
-      <div class="avatar">
-        <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57"/></svg>
-        <img id="avatar" alt="">
-        <svg class="sat" viewBox="0 0 24 24" aria-hidden="true"><use href="#star4"/></svg>
-      </div>
-      <h1 class="name"><span id="name"></span><i class="caret" id="nameCaret"></i></h1>
-      <button type="button" class="handle" id="handle" title="Copy Discord username"></button>
-      <p class="role"><span class="prompt">&gt;</span> <span id="role"></span><i class="caret small"></i></p>
-      <p class="bio" id="bio"></p>
-    </section>
-
-    <nav class="links" id="links" aria-label="Links"></nav>
-    <div class="buttons" id="buttons"></div>
-
-    <footer class="foot">
-      <span id="clock">--:--</span>
-      <span class="dot">·</span>
-      <span>made with <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star4"/></svg></span>
-    </footer>
-  </article>
+<div id="view" aria-hidden="true"><div id="room"></div><div id="watch"></div></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header><span id="chapter">◈ &nbsp; IAMMR9 / 000</span><button id="audio"></button><button id="motion"></button><a href="bio.html">BIO ↗</a></header>
+<main id="home">
+<div class="eyebrow">◈ &nbsp; A STORY BY IAMMR9</div>
+<h1><small>THE</small>Archive</h1>
+<p>Everything you left behind.</p>
+<nav><button id="resume" hidden>เล่นต่อ</button><button id="new">เริ่มเรื่อง</button><button id="logs">บันทึก</button></nav>
+<div class="warn">มีภาพสยอง ภาพแทรกสั้น ๆ และเนื้อหาเกี่ยวกับการทำร้ายตัวเอง</div>
 </main>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="config.js?v=dc-20261222b"></script>
-<script src="script.js?v=dc-20261222b"></script>
-</body>
-</html>
+<div id="black"><button>ขยับเมาส์หรือแตะหน้าจอ</button></div>
+<section id="scene" hidden>
+<div id="rail" hidden><canvas id="walker" width="24" height="36"></canvas></div>
+<div id="portrait" aria-hidden="true"></div>
+<pre id="terminal"></pre>
+<div id="panel"><div id="who"></div><div id="line" aria-live="polite"></div><div id="options"></div></div>
+</section>
+<dialog id="journal"><button id="close">ปิด ×</button><h2>Record of arrivals</h2><div id="entries"></div></dialog>
+<script src="archive/story.js"></script>
+<script src="archive/game.js"></script>
+</body></html>

@@ -265,7 +265,7 @@ const Space = (() => {
 /* A soft space ambience made live with Web Audio: slow pad chords, a low hum and
    scattered bell notes through a long reverb. Or the file named in config.js. */
 const Sound = (() => {
-  let ctx, master, audio, on = store.get('sound', true), started = false, timer = 0;
+  let ctx, master, audio, on = false, started = false, timer = 0;
   const vol = Math.max(0, Math.min(1, B.volume ?? 0.5));
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
   const CHORDS = [[53, 57, 60, 64], [57, 60, 64, 67], [48, 55, 59, 64], [52, 55, 59, 62]]; // Fmaj7 Am7 Cmaj7 Em7
@@ -896,6 +896,13 @@ async function enter() {
   const clock = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB'); };
   clock(); setInterval(clock, 1000);
   Space.start();
-  await gate();
+  const ending = new URLSearchParams(location.search).get('ending');
+  if (ending === '4') {
+    const note = document.createElement('p');
+    note.textContent = 'Two people are still waiting for you.';
+    note.style.cssText = 'font:italic 14px Georgia;color:#c8bcc3;margin:10px 0';
+    $('#handle').after(note);
+  }
+  // The Archive has already served as the entrance.
   enter();
 })();
