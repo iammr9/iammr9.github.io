@@ -1,0 +1,4 @@
+tools/qa/*.jpg
+tools/qa/*.png
+tools/sprites/frames.png
+node_modules/

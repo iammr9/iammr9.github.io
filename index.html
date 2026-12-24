@@ -2,34 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Archive — iammr9</title>
-<meta name="theme-color" content="#101526">
-<meta name="description" content="The last train has gone. Two sisters are still up. A short horror visual novel.">
-<link rel="icon" href="avatar.jpg">
-<link rel="stylesheet" href="archive/game.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="NULL TRANSFER · A short liminal pixel horror game. Headphones recommended.">
+<title>NULL TRANSFER — iammr9</title>
+<link rel="icon" href="liminal/visitor.png">
+<link rel="stylesheet" href="liminal/display.css">
 </head>
 <body>
-<canvas id="feed" aria-hidden="true"></canvas>
-<header><span id="chapter">IAMMR9</span>
-<button id="audio"></button><button id="motion"></button><button id="menu" hidden>Pause</button><a href="bio.html">Bio ↗</a></header>
-<main id="home">
-<div class="crest">✧</div>
-<h1>The Archive</h1>
-<nav><button id="resume" hidden></button><button id="new">New game</button><button id="logs">Memories</button></nav>
-<div class="warn">Psychological horror · Brief visual distortions · References to self-harm</div>
-</main>
-<section id="scene" hidden>
-<pre id="terminal"></pre>
-<div id="field" hidden></div>
-<div id="spots"></div><button id="guide" hidden></button>
-<div id="panel"><div id="face" hidden></div><div id="who"></div><div id="line" aria-live="polite"></div><div id="options"></div></div>
+<main id="stage" aria-label="Null Transfer">
+<canvas id="world" tabindex="0" width="480" height="270" aria-label="Horror game. Enter the door with E, then walk with the arrow keys or click a destination. Escape pauses."></canvas>
+<div id="film" hidden></div>
+<button id="enter" hidden><kbd>E</kbd> Enter</button>
+<header id="hud" hidden>
+<div><span id="sector"></span> <span id="room"></span></div>
+<button id="pause" aria-label="Pause and settings"><b></b><b></b></button>
+</header>
+<div id="marks"></div>
+<button id="near" hidden></button>
+<div id="toast" hidden aria-live="polite"></div>
+<footer id="foot" hidden>
+<div id="guide"><span id="move"></span><span id="act"></span></div>
+<div id="pad"><button data-key="ArrowLeft" aria-label="Move left">‹</button><button data-key="ArrowRight" aria-label="Move right">›</button></div>
+<button id="trace" aria-pressed="false"><i></i> Trace <kbd>Space</kbd></button>
+</footer>
+<div id="signal" hidden><i></i><span></span></div>
+<section id="shade" hidden>
+<div id="card" role="dialog" aria-modal="true" aria-labelledby="heading">
+<button id="close" aria-label="Close">×</button>
+<img id="face" alt="" hidden>
+<div id="body">
+<div id="meta"></div>
+<h1 id="heading"></h1>
+<p id="desc"></p>
+<div id="buttons"></div>
+</div>
+</div>
 </section>
-<footer hidden><button id="backlog">History</button><button id="auto">Auto</button><button id="hide">Hide text</button></footer>
-<div id="black"><button>Move or tap to enter</button></div>
-<dialog id="journal"><button id="close">Close ×</button><h2 id="heading">Memories</h2><div id="entries"></div>
-<button id="exit">Save &amp; return to title</button></dialog>
-<script src="archive/story.js"></script>
-<script src="archive/feed.js"></script>
-<script src="archive/game.js"></script>
+</main>
+<noscript>Enable JavaScript to enter. <a href="bio.html">Open bio</a></noscript>
+<script src="liminal/scenes.js"></script>
+<script src="liminal/game.js"></script><script src="liminal/paint.js"></script>
 </body></html>
