@@ -6,9 +6,17 @@ let walkTo=null,queued=null,near=null,popup='',now=0,elapsed=0,roomTime=0
 let signal='',phase=0,progress=0,grace=0,failed=0,anchor=507,returned=0
 let door=0,jump=null,tear=0,shadow=0,notify=0,tracePin=false,blink=0,lastPaint=0
 let keys=new Set(),markerList=[],progressRooms=[0,0,0,0],tracked=new Set([0])
-const assets=['s0','s1','s2','actors',...D.people.map(p=>p[0])].map(name=>{
-  const img=new Image();img.src='liminal/'+name+'.png';return img
-})
+const names=D.people.map(p=>p[0])
+const asset=src=>{
+  const img=new Image()
+  img.src='liminal/'+src+'?v=2'
+  return img
+}
+const rooms=[0,1,2].map(i=>asset(navigator.connection?.saveData?'s'+i+'.png':'room'+i+'.webp'))
+const sprites=[...names,'walk'].map(name=>asset(name+'.webp'))
+const faces=names.map(name=>asset(name+'.png'))
+const assets=[...rooms,...sprites,...faces]
+let pixels=1
 const pref=(key,val)=>{
   try{
     if(val!==undefined)localStorage.setItem('null-transfer.'+key,val?'1':'0')
@@ -35,7 +43,13 @@ function glitch(time=.28,vol=.23){
 function resize(){
   const r=canvas.getBoundingClientRect()
   W=R(H*r.width/r.height)
-  canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=false
+  // Game coordinates stay constant. Only the backing store follows display density.
+  const density=Math.min(2160/r.height,3072/r.width,window.devicePixelRatio||1)
+  canvas.width=R(r.width*density);canvas.height=R(r.height*density)
+  pixels=canvas.height/H
+  ctx.setTransform(canvas.width/W,0,0,pixels,0,0)
+  ctx.imageSmoothingEnabled=true
+  ctx.imageSmoothingQuality='low'
   cam=targetCamera()
   if(mode==='play'){placeUI();render()}
 }
@@ -69,7 +83,7 @@ function openCard(kind,meta,title,desc,picture,buttons){
   $('#close').hidden=mode==='end'&&kind==='finish'
   $('#face').hidden=picture===null
   if(picture!==null){
-    $('#face').src=assets[4+picture].src
+    $('#face').src=faces[picture].src
     $('#face').alt=D.people[picture][1]
   }
   const nodes=buttons.map(([label,fn,pic],i)=>{
@@ -78,7 +92,7 @@ function openCard(kind,meta,title,desc,picture,buttons){
     else b.onclick=()=>{sound(1,.28);fn()}
     b.textContent=label
     if(pic!==undefined){
-      const img=new Image();img.alt=label;img.src=assets[4+pic].src
+      const img=new Image();img.alt=label;img.src=faces[pic].src
       b.replaceChildren(img);b.title=label
     }
     return b

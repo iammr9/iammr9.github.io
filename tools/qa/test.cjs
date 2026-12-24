@@ -1,12 +1,12 @@
 process.chdir(__dirname)
-const {chromium}=require('playwright-core'), assert=require('node:assert/strict'),sharp=require('sharp')
+const {chromium}=require('playwright-core'), assert=require('node:assert/strict')
 const url=process.argv[2]||'http://127.0.0.1:8421/'
 ;(async()=>{
 const b=await chromium.launch({channel:'chrome'})
-const p=await b.newPage({viewport:{width:1366,height:768}}),errs=[]
+const p=await b.newPage({viewport:{width:1920,height:1080}}),errs=[]
 const press=k=>p.keyboard.press(k),wait=(fx,t=8000)=>p.waitForFunction(fx,null,{timeout:t}),view=()=>p.evaluate('({x,room,mode,near,popup,progress,signal,phase,failed,walkTo,cam,trace:tracing()})')
 const click=s=>p.locator(s).click({timeout:3500}),spot=id=>click('[data-spot="'+id+'"]:visible')
-const shot=async name=>{await p.waitForTimeout(490);return sharp(await p.screenshot()).resize(840).jpeg({quality:95}).toFile(name+'.jpg')}
+const shot=async name=>{await p.waitForTimeout(490);return p.screenshot({path:name+'.png'})}
 async function walk(key,target){
  await p.keyboard.down(key)
  await wait(target)
@@ -17,9 +17,12 @@ p.on('pageerror',e=>{console.log(e.message);errs.push(e.message)});p.on('respons
 try{
 await p.goto(url)
 await wait('mode==="opening"')
+assert.deepEqual(await p.evaluate('[canvas.width,canvas.height]'),[1920,1080])
+assert(await p.evaluate('sprites.every(i=>i.naturalWidth>=1536)'))
 assert.equal(await p.evaluate('ctx.getImageData(0,0,W,H).data.some((n,i)=>i%4!==3&&n>0)'),false)
 await wait('!document.querySelector("#enter").hidden')
 await press('e');await wait('mode==="play"&&roomTime>.38')
+await shot('concourse')
 console.log('black + portal + entry pass')
 await press('Escape');await wait("popup==='pause'");await click('#buttons button:has-text("Audio")')
 assert(await p.evaluate('quiet&&sounds[0].paused'))
@@ -57,6 +60,9 @@ assert(await p.isVisible('#signal'))
 await shot('red')
 await wait('signal==="clear"')
 await walk('ArrowLeft','x<=78');await press('e');await wait('room===3&&!jump')
+await walk('ArrowLeft','x<=297')
+await shot('return')
+await p.screenshot({path:'door-crop.png',clip:{x:334,y:360,width:972,height:627}})
 await spot('return');await wait("mode==='end'");await shot('fin')
 await press('Enter');await wait("popup==='gallery'")
 for(let i=0;i<5;i++){await click('#buttons button:nth-child('+(i+1)+')');await p.waitForTimeout(110);assert(await p.evaluate('$("#face").naturalWidth>0'))}

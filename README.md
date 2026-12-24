@@ -2,7 +2,9 @@
 
 A short, standalone pixel horror test for iammr9. Open `index.html` directly or serve the folder as a static site. `bio.html` still opens the profile. No install or build is needed to play.
 
-![Concourse, in-game capture](docs/concourse.jpg)
+![Return to the concourse, native 1920 × 1080 capture](docs/return.png)
+
+[Native 972 × 627 crop of the same scene](docs/door.png)
 
 The opening is deliberately black for a second. Press E when the doorway appears. A/D or the arrow keys move, E interacts, holding Space reveals the signal layer and Escape pauses. You can also click the floor, tap a diamond to approach it or toggle Trace on screen. During a menu, use arrows and Enter. Audio and reduced effects are in Pause. Settings stay on the device. The run itself resets on reload.
 
@@ -17,18 +19,18 @@ The opening is deliberately black for a second. Press E when the doorway appears
 
 The current dialogue is limited to navigation hints. Replace `talk()` and the spot data in `liminal/scenes.js` to add story content. `liminal/game.js` handles input, state, checkpoints, menus and transitions. `liminal/paint.js` handles the pixel camera, animated portal, actors, reflections, lighting and signal effects. No prior story scripts are loaded.
 
-The three rooms use a shared 168-colour palette. The generated cast and environment artwork was processed with [Defauxel](https://github.com/pixelGQ/defauxel/tree/adaaefd6a4ad29b8c3b8ce0287f1d76e94375841). The same character illustration supplies both sprite and portrait. The sound bed and two cues were edited from generated ambience and effects.
+The game keeps a logical 480 × 270 coordinate system and draws to the display resolution up to 3072 × 2160. The room textures are 1672 × 941 WebP files. Browsers with data saving enabled receive 836 × 471 backgrounds with a shared 240-colour palette. Cast members, portraits and the smaller room plates were processed with [Defauxel](https://github.com/pixelGQ/defauxel/tree/adaaefd6a4ad29b8c3b8ce0287f1d76e94375841). The same character illustration supplies both sprite and portrait. The sound bed and two cues were edited from generated ambience and effects.
 
 Original processing settings for the corresponding source images are below. The processed sprite inputs are checked in under `tools/sprites`. The original large source plates are outside the website.
 
 ```sh
-python defauxel.py s0.png s1.png s2.png --grid 3 --slack 0.12 --keep-background --colours 168 --apart 0.017 -o rooms --scale 3
-python defauxel.py s3.png --layout 3x1 --cell 10 --names visitor,elder,younger --colours 96 --apart 0.02 -o bodies --scale 3
-python defauxel.py s3.png --layout 3x1 --cell 3.7 --names visitor,elder,younger --colours 96 --apart 0.02 -o faces --scale 3
-python defauxel.py s4.png --layout 2x1 --cell 8 --names watcher,veil --colours 65 -o ghosts --scale 3
+python defauxel.py s0.png s1.png s2.png --grid 2 --slack 0.04 --keep-background --colours 240 --apart 0.011 -o rooms --scale 1
+python defauxel.py s3.png --layout 3x1 --cell 2.5 --names visitor,elder,younger --colours 224 --apart 0.011 -o bodies --scale 1
+python defauxel.py s3.png --layout 3x1 --cell 2 --names visitor,elder,younger --colours 240 --apart 0.009 -o faces --scale 1
+python defauxel.py s4.png --layout 2x1 --cell 2 --names watcher,veil --colours 160 --apart 0.014 -o ghosts --scale 1
 ```
 
-`actors.png` contains six rows of sixteen 80 × 164 cells. Rows are visitor idle, older sister idle, younger sister idle, Watcher, Veil and visitor walk. Foot anchor is (40,160). A full walk cycle spans 56 world pixels. The sprite builder produces a contact sheet for inspection.
+Each of the six lossless WebP sheets has two rows of eight cels. The human sheets use 192 × 424 cells with a foot anchor at (96,412). The ghost sheets use 280 × 664 cells with a reference point at (140,642). A full walk cycle spans 56 world units. The sprite builder produces a contact sheet for inspection.
 
 ## Developer checks
 
@@ -46,4 +48,4 @@ node tools/qa/test.cjs
 node tools/qa/touch.cjs
 ```
 
-The first test drives the game by keyboard and pointer, exercises failures and checks a sample of animation timing. The second opens the file directly in a touch viewport with reduced motion enabled. Both write review images under `tools/qa`.
+The desktop test uses a 1920 × 1080 viewport. It verifies the backing store, exercises failures, samples animation timing and saves lossless screenshots without rescaling. The second test opens the file directly in a touch viewport with reduced motion enabled. Both write review images under `tools/qa`.

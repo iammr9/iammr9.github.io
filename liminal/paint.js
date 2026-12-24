@@ -14,7 +14,7 @@ function glyph(str,x,y,c,scale=1){
   for(const k of str){
     let d=font[k]
     if(d)for(let j=0;j<5;j++)for(let i=0;i<3;i++)
-      if(d[j]&(4>>i))ctx.fillRect(R(x)+i*scale,R(y)+j*scale,scale,scale)
+      if(d[j]&(4>>i))ctx.fillRect(x+i*scale,y+j*scale,scale,scale)
     x+=4*scale
   }
 }
@@ -43,7 +43,7 @@ function particles(count,x,y,w,h,red=false){
 function gate(cx,foot,height,amount,opening=false){
   let w=R(height*.445*amount),h=R(height),x=R(cx-w/2),y=foot-h
   if(amount<=0||w<=0)return
-  let beat=reduced?0:Math.floor(now*9),fault=!reduced&&(beat%31===3||beat%31===5||amount<.95)
+  let beat=reduced?0:Math.floor(now*8),fault=!reduced&&(beat%49===3||beat%49===5||amount<.95)
   ctx.save()
   if(opening){
     glow(cx,foot,2*w,26,'#76e7da30')
@@ -54,13 +54,19 @@ function gate(cx,foot,height,amount,opening=false){
       rect(cx-l/2+shift*5,foot+j,l,1,'rgba(114,225,190,'+(.16*(1-j/63)*seeded(j))+')')
     }
   }
-  rect(x-3,y-3,w+6,h+3,'#01080b')
+  if(!opening){
+    glow(cx,foot,w*1.72,21,'#71fbd543')
+    glow(cx,foot+20,w*.57,44,'#c3ffe12d')
+  }
+  rect(x-2,y-2,w+4,h+2,'#01080b')
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
-  ctx.drawImage(assets[0],210,118,126,127,x-R((h-w)*.5),y,h,h)
+  const plate=rooms[0],rx=plate.naturalWidth/557,ry=plate.naturalHeight/314
+  ctx.drawImage(plate,210*rx,118*ry,126*rx,127*ry,x-R((h-w)*.5),y,h,h)
   const shade=ctx.createLinearGradient(0,y,0,foot)
   shade.addColorStop(0,'#000c15a6');shade.addColorStop(.58,'#02101528');shade.addColorStop(1,'#08192567')
   rect(x,y,w,h,shade)
-  for(let j=0;j<h;j+=3)rect(x,y+j,w,1,'#00131954')
+  ctx.fillStyle='#01172274'
+  for(let j=0;j<h;j+=2)ctx.fillRect(x,y+j,w,.22)
   if(fault){
     for(let j=0;j<6;j++){
       const line=R(seeded(j+beat)*h),wid=R(w*(.1+.68*seeded(j)))
@@ -70,23 +76,26 @@ function gate(cx,foot,height,amount,opening=false){
   ctx.restore()
   for(let side of [-1,1]){
     const edge=side<0?x:x+w
-    glow(edge,y+h*.47,w*.25,h*.82,'#6fe7d13e')
-    rect(edge,y,1,h,'#bcffdf')
-    rect(edge+side*2,y+2,1,h-4,side<0?'#39d4f08f':'#f7515370')
-    for(let i=0;i<26;i++){
-      let t=seeded(i*side+39),dy=((t+(reduced?0:now*.042))%1)*h
-      let dx=seeded(i+side)*.4*w,wide=(.03+seeded(i*side+48)*.17)*w
-      if(i%4===0&&t>.14){
-        let txt=code[(i+beat%3+(side+1)*2)%code.length]
-        glyph(txt,edge+(side<0?-dx-4*txt.length:dx),y+dy, i===8?'#ff7768ab':'#99e5d468')
-      }else{
-        rect(edge+side*dx,y+dy,1,h*.06,'#8af8c645')
-        rect(edge+(side<0?-wide:0),y+dy,wide,1,i%5?'#a7ffebad':'#f95251cf')
-      }
+    glow(edge,y+h*.47,w*.34,h*.91,'#66efdb52')
+    glow(edge,y+h*.52,4,h*.81,'#9dffedb2')
+    ctx.fillStyle='#caffec';ctx.fillRect(edge,y,.6,h)
+    ctx.fillStyle=side<0?'#46dfe29f':'#ff746991';ctx.fillRect(edge+side*1.4,y+2,.3,h-4)
+    const count=opening?6:3
+    for(let i=0;i<count;i++){
+      const dy=h*((i+.32+.21*side)/count+(reduced?0:.022*sin(now*.48+i)))
+      let txt=code[(i*3+(side+1)*2+(fault?beat:0))%code.length]
+      const unit=opening?1:.65
+      glyph(txt,edge+(side<0?-4-4*unit*txt.length:4),y+dy,i===1?'#ff9387c0':'#a7f5dcbb',unit)
+    }
+    for(let i=0;i<17;i++){
+      let dy=((seeded(i*side+39)+(reduced?0:now*.026))%1)*h
+      const wide=(1+seeded(i*side+48)*6)*(fault?2:1)
+      ctx.fillStyle=i%5?'#a7ffeba0':'#f95251bd'
+      ctx.fillRect(edge+(side<0?-wide:0),y+dy,wide,i%4?.25:.7)
     }
     if(fault)rect(edge-8,y+(beat*17)%h,22,3,side===1?'#ff4954cc':'#96ffebaf')
   }
-  rect(x,y,w,1,'#ddffea');rect(x,foot,w,1,'#baffd3')
+  ctx.fillStyle='#ddffea';ctx.fillRect(x,y,w,.65);ctx.fillRect(x,foot,w,.6)
   rect(x-3,y-3,w*.43,1,'#84ffff80');rect(x+w*.64,y-2,w*.36,1,'#ff697482')
   particles(46,x-w*.72,y,w*2.42,h)
   ctx.restore()
@@ -111,23 +120,28 @@ function intro(){
   ctx.restore()
   if(a>.28)rect(0,0,W,H,'rgba(0,0,0,'+clamp((a-.28)*1.62)+')')
 }
+function snap(v){return Math.round(v*pixels)/pixels}
 function drawFrame(row,frame,px,foot,scale=1,flip=false,reflection=true,opacity=1){
-  let w=R(80*scale),h=R(164*scale),l=-Math.floor(w/2),b=-R(160*scale)
-  ctx.save();ctx.translate(R(px),R(foot));ctx.scale(flip?-1:1,1)
+  const tall=row===3||row===4, sw=tall?280:192, sh=tall?664:424, pivot=tall?642:412
+  const sheet=sprites[row], sx=(frame%8)*sw,sy=(frame>>3)*sh, unit=scale/4
+  const w=sw*unit,h=sh*unit,l=-w/2,b=-pivot*unit
+  ctx.save();ctx.translate(snap(px),snap(foot));ctx.scale(flip?-1:1,1)
   ctx.globalAlpha=opacity
   if(reflection){
-    glow(0,0,23*scale,4,'#01040be6')
+    glow(0,0,27*scale,4.7,'#01040be6')
+    glow(0,-.2,15*scale,1.55,'#000411e8')
     if(room!==3||row===0||row===5){
       ctx.save();ctx.scale(1,-1);ctx.globalAlpha=.21*opacity
       for(let j=1;j<Math.min(55,315-foot);j+=2){
         let shift=reduced?0:R(sin(j*1.5+now*2)*j*.042)
-        ctx.drawImage(assets[3],frame*80,164*row+160-j*1.3/scale,80,2/scale,l+shift,-j,w,2)
+        ctx.drawImage(sheet,sx,sy+pivot-j*1.3/unit,sw,2/unit,l+shift,-j,w,2)
         ctx.globalAlpha*=.928
       }
       ctx.restore()
     }
   }
-  ctx.drawImage(assets[3],frame*80,row*164,80,164,l,b,w,h)
+  ctx.imageSmoothingEnabled=pixels*unit<.999
+  ctx.drawImage(sheet,sx,sy,sw,sh,l,b,w,h)
   ctx.restore()
 }
 const idle=(row)=>Math.floor(now*[5,4.6,5.4,7,8][row]+3*row)%16
@@ -142,7 +156,8 @@ function actor(row,px){
 function wrongReflection(px,row){
   ctx.save();ctx.translate(px,253);ctx.scale(1,-1)
   ctx.globalAlpha=.38
-  ctx.drawImage(assets[3],idle(row)*80,row*164,80,74,-31,-38,62,38)
+  const f=idle(row)
+  ctx.drawImage(sprites[row],f%8*280,(f>>3)*664,280,296,-27,-38,54,38)
   ctx.restore()
 }
 function concourse(){
@@ -172,9 +187,9 @@ function concourse(){
     actor(1,173)
   }
   rect(433,157,26,20,'#05161c')
-  glyph(echo?'ERR':progress?'03':'- -',echo?435:437,162,echo?'#fc6f6a':'#91fdbb',2)
+  glyph(echo?'ERR':progress?'03':'- -',echo?438:437,echo?159:162,echo?'#fc6f6a':'#91fdbb',echo?1.5:2)
   glow(446,168,27,26,echo?'#ff504125':'#9efab62a')
-  if(trace||echo)glyph(echo?'NO EXIT':'/ SYS',438,178,'#98fff0')
+  if(trace||echo)glyph(echo?'NO EXIT':'/ SYS',436,170,'#98fff0',.72)
 }
 function lab(){
   const trace=tracing()
@@ -242,8 +257,8 @@ function pool(){
 function render(){
   if(mode==='opening'||mode==='entering'){intro();return}
   if(mode!=='play')return
-  ctx.save();ctx.translate(-R(cam),-base)
-  ctx.drawImage(assets[room%3],0,0)
+  ctx.save();ctx.translate(-snap(cam),-base)
+  ctx.drawImage(rooms[room%3],0,0,557,314)
   let lit=reduced?.1:.12+.04*sin(now*2.4)
   for(let px of [[100,278,475],[80,273,512],[155,384]][room%3])
     glow(px,53,104,41,'rgba(179,255,211,'+lit+')')
@@ -275,7 +290,7 @@ function render(){
     for(let j=0;j<7;j++){
       let y=R(seeded(j+a*4)*(H-8)),z=R(1+seeded(j-a)*5)
       let dx=R(seeded(j+a*2)*28)-14
-      ctx.drawImage(canvas,0,y,W,z,dx,y,W,z)
+      ctx.drawImage(canvas,0,y*pixels,canvas.width,z*pixels,dx,y,W,z)
       rect(0,y,W,1,j%2?'#fa48535e':'#55ffee54')
     }
   }

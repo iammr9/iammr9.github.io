@@ -9,7 +9,7 @@ button:hover,a:hover{color:var(--mint)}
 [hidden]{display:none!important}
 #stage{position:relative;isolation:isolate;width:min(100vw,177.77778dvh);aspect-ratio:16/9;background:black;container-type:inline-size;user-select:none;overflow:hidden;touch-action:none}
 canvas,#film,#shade{position:absolute;inset:0;width:100%;height:100%}
-canvas,img{image-rendering:pixelated}
+canvas,img{image-rendering:auto}
 canvas{outline:none}
 #film{pointer-events:none;background:linear-gradient(#00091268,transparent 19%,transparent 79%,#02060c92),radial-gradient(ellipse at center,transparent 57%,#00071148)}
 #enter,#hud,#foot,#near,#toast,#signal,#meta,#buttons,kbd{font:clamp(11px,1.06cqw,17px) mono,monospace}
