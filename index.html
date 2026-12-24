@@ -4,28 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Archive — iammr9</title>
-<meta name="theme-color" content="#070908">
-<meta name="description" content="A visitor, two sisters, and a room that won't stay empty. A short horror story by iammr9.">
+<meta name="theme-color" content="#101526">
+<meta name="description" content="The last train has gone. Two sisters are still up. A short horror visual novel.">
 <link rel="icon" href="avatar.jpg">
 <link rel="stylesheet" href="archive/game.css">
 </head>
 <body>
 <canvas id="feed" aria-hidden="true"></canvas>
-<header><span id="chapter">CAM 03 &nbsp; / &nbsp; EAST HALL</span>
+<header><span id="chapter">IAMMR9</span>
 <button id="audio"></button><button id="motion"></button><button id="menu" hidden>Pause</button><a href="bio.html">Bio ↗</a></header>
 <main id="home">
-<div class="meta">PRIVATE COLLECTION &nbsp; / &nbsp; IAMMR9</div>
-<h1>THE<br>ARCHIVE</h1>
-<nav><button id="resume" hidden></button><button id="new">New game</button><button id="logs">Recordings</button></nav>
-<div class="warn">Psychological horror · Glitch effects · References to self-harm</div>
+<div class="crest">✧</div>
+<h1>The Archive</h1>
+<nav><button id="resume" hidden></button><button id="new">New game</button><button id="logs">Memories</button></nav>
+<div class="warn">Psychological horror · Brief visual distortions · References to self-harm</div>
 </main>
 <section id="scene" hidden>
 <pre id="terminal"></pre>
 <div id="field" hidden></div>
-<div id="panel"><div id="who"></div><div id="line" aria-live="polite"></div><div id="options"></div></div>
+<div id="spots"></div><button id="guide" hidden></button>
+<div id="panel"><div id="face" hidden></div><div id="who"></div><div id="line" aria-live="polite"></div><div id="options"></div></div>
 </section>
-<div id="black"><button>Move or tap to wake the monitor</button></div>
-<dialog id="journal"><button id="close">Close ×</button><h2>Recordings</h2><div id="entries"></div>
+<footer hidden><button id="backlog">History</button><button id="auto">Auto</button><button id="hide">Hide text</button></footer>
+<div id="black"><button>Move or tap to enter</button></div>
+<dialog id="journal"><button id="close">Close ×</button><h2 id="heading">Memories</h2><div id="entries"></div>
 <button id="exit">Save &amp; return to title</button></dialog>
 <script src="archive/story.js"></script>
 <script src="archive/feed.js"></script>
